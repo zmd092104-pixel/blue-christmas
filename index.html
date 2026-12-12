@@ -5,7 +5,9 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#040815;color:#cbeaff;height:100%}main{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
 picture,video{grid-area:1/1;width:100%;height:100%;min-height:0;min-width:0;display:block;object-fit:contain}picture img{display:block;width:100%;height:100%;object-fit:contain}
-video{opacity:0;pointer-events:none}main.started video{opacity:1}
+video{opacity:0;pointer-events:none}main.started video{opacity:1}main.started picture{visibility:hidden}
+main:not(.started) picture{animation:shine 1.8s ease-in-out infinite}
+@keyframes shine{50%{filter:brightness(1.3)}}
 button{color:#c8eaff;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:1px solid #99daff;outline-offset:3px}
 #open{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:15px/1.4 system-ui,sans-serif;padding:9px 20px;border:1px solid #4887cb;border-radius:32px;background:#081835ee;white-space:nowrap}
 #replay{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom));width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;opacity:.65}
@@ -13,8 +15,9 @@ svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 [hidden]{display:none!important}
 </style></head>
 <body><main aria-label="给亲爱的宝宝的圣诞树">
-<picture><source media="(max-aspect-ratio:21/20)" srcset="portrait-blue.jpg?v=dear2"><img src="landscape-blue.jpg?v=dear2" alt="To：亲爱的宝宝，圣诞快乐！但愿这个冬天，爱与好运同在，在无法预料的未来里，我们平安就好。祝眉目舒展，顺问冬安。"></picture>
+<picture><source media="(max-aspect-ratio:21/20)" srcset="data:image/webp;base64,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"><img src="data:image/webp;base64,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" alt="To：亲爱的宝宝，圣诞快乐！但愿这个冬天，爱与好运同在，在无法预料的未来里，我们平安就好。祝眉目舒展，顺问冬安。"></picture>
 <video aria-label="圣诞树动画与原视频音乐" autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture>
+<source media="(max-aspect-ratio:21/20)" src="portrait-fast.mp4" type="video/mp4"><source media="not all and (max-aspect-ratio:21/20)" src="landscape-fast.mp4" type="video/mp4">
 <source media="(max-aspect-ratio:21/20)" src="portrait-blue.mp4?v=dear2" type="video/mp4"><source src="landscape-blue.mp4?v=dear2" type="video/mp4">
 </video>
 <button id="open" hidden type="button">轻点开启音乐</button><button id="replay" hidden type="button" aria-label="从礼盒重新播放" title="重新播放"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1-.1 6M4 4v5h5"/></svg></button>
@@ -47,12 +50,14 @@ film.addEventListener('playing',()=>{
  syncAudio();
  replay.hidden=false;
 });
-film.addEventListener('pause',syncAudio);
+film.addEventListener('pause',()=>{if(!film.ended)syncAudio()});
+film.addEventListener('error',()=>{openCard.hidden=false;openCard.textContent='轻点重试'});
 film.addEventListener('volumechange',syncAudio);
 const orientation=matchMedia('(max-aspect-ratio:21/20)');
 function switchLayout(){
  const position=film.currentTime;
  const wasPlaying=!film.paused;
+ if(orientation.matches===film.currentSrc.includes("portrait-"))return;
  scene.classList.remove('started');
  film.addEventListener('loadedmetadata',()=>{
   film.currentTime=position;
@@ -60,7 +65,8 @@ function switchLayout(){
  },{once:true});
  film.load();
 }
-orientation.addEventListener('change',switchLayout);
+if(orientation.addEventListener)orientation.addEventListener('change',switchLayout);
+else orientation.addListener(switchLayout);
 film.addEventListener('ended',()=>{
  film.currentTime=musicLength;
  playCard();
@@ -71,6 +77,7 @@ scene.addEventListener('click',event=>{
   film.currentTime=0;
  }
  film.muted=false;
+ if(film.error)film.load();
  if(film.paused)playCard();
  else syncAudio();
 });
