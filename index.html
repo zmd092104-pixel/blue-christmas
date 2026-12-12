@@ -10,14 +10,14 @@ button{color:#c8eaff;cursor:pointer;touch-action:manipulation}button:focus-visib
 #open{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:15px/1.4 system-ui,sans-serif;padding:9px 20px;border:1px solid #4887cb;border-radius:32px;background:#081835ee;white-space:nowrap}
 #replay{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom));width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;opacity:.65}
 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){main.started:not(.replaying) video{opacity:0}}
+[hidden]{display:none!important}
 </style></head>
 <body><main aria-label="给亲爱的宝宝的圣诞树">
 <picture><source media="(max-aspect-ratio:21/20)" srcset="portrait-blue.jpg?v=dear2"><img src="landscape-blue.jpg?v=dear2" alt="To：亲爱的宝宝，圣诞快乐！但愿这个冬天，爱与好运同在，在无法预料的未来里，我们平安就好。祝眉目舒展，顺问冬安。"></picture>
-<video aria-label="圣诞树动画与原视频音乐" autoplay loop playsinline webkit-playsinline preload="auto" disablepictureinpicture>
+<video aria-label="圣诞树动画与原视频音乐" autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture>
 <source media="(max-aspect-ratio:21/20)" src="portrait-blue.mp4?v=dear2" type="video/mp4"><source src="landscape-blue.mp4?v=dear2" type="video/mp4">
 </video>
-<button id="open" hidden type="button">轻点开启有声贺卡</button><button id="replay" hidden type="button" aria-label="从礼盒重新播放" title="重新播放"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1-.1 6M4 4v5h5"/></svg></button>
+<button id="open" hidden type="button">轻点开启音乐</button><button id="replay" hidden type="button" aria-label="从礼盒重新播放" title="重新播放"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1-.1 6M4 4v5h5"/></svg></button>
 <noscript><style>video{opacity:1}</style></noscript>
 </main>
 <script>
@@ -27,16 +27,28 @@ const openCard=document.querySelector('#open');
 const replay=document.querySelector('#replay');
 const musicLength=19.8;
 film.loop=false;
+function syncAudio(){
+ openCard.textContent=film.paused?'轻点播放':'轻点开启音乐';
+ openCard.hidden=!film.paused && !film.muted;
+}
 async function playCard(){
- try{await film.play()}catch(error){
-  if(film.paused)openCard.hidden=false;
+ try {await film.play()}
+ catch(error){
+  if(error.name==='AbortError')return;
+  if(film.paused && !film.muted){
+   film.muted=true;
+   try {await film.play()}catch(e){}
+  }
  }
+ syncAudio();
 }
 film.addEventListener('playing',()=>{
  scene.classList.add('started');
- openCard.hidden=true;
+ syncAudio();
  replay.hidden=false;
 });
+film.addEventListener('pause',syncAudio);
+film.addEventListener('volumechange',syncAudio);
 const orientation=matchMedia('(max-aspect-ratio:21/20)');
 function switchLayout(){
  const position=film.currentTime;
@@ -58,7 +70,16 @@ scene.addEventListener('click',event=>{
   scene.classList.add('replaying');
   film.currentTime=0;
  }
+ film.muted=false;
  if(film.paused)playCard();
+ else syncAudio();
+});
+document.addEventListener('WeixinJSBridgeReady',()=>{
+ film.muted=false;
+ playCard();
+},{once:true});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden && film.paused)playCard();
 });
 playCard();
 </script></body></html>
