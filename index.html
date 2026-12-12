@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#040815"><title>To：武宇涵 · Merry Christmas</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#040815;color:#cbeaff;height:100%}main{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
+picture,video{grid-area:1/1;width:100%;height:100%;min-height:0;min-width:0;display:block;object-fit:contain}picture img{display:block;width:100%;height:100%;object-fit:contain}
+video{opacity:0;pointer-events:none}main.started video{opacity:1}
+button{color:#c8eaff;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:1px solid #99daff;outline-offset:3px}
+#open{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:15px/1.4 system-ui,sans-serif;padding:9px 20px;border:1px solid #4887cb;border-radius:32px;background:#081835ee;white-space:nowrap}
+#replay{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(11px,env(safe-area-inset-bottom));width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;opacity:.65}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){main.started:not(.replaying) video{opacity:0}}
+</style></head>
+<body><main aria-label="给武宇涵的圣诞树">
+<picture><source media="(max-aspect-ratio:21/20)" srcset="portrait-blue.jpg"><img src="landscape-blue.jpg" alt="To：武宇涵，圣诞快乐！但愿这个冬天，爱与好运同在，在无法预料的未来里，我们平安就好。祝眉目舒展，顺问冬安。"></picture>
+<video aria-label="圣诞树动画与原视频音乐" autoplay loop playsinline webkit-playsinline preload="auto" disablepictureinpicture>
+<source media="(max-aspect-ratio:21/20)" src="portrait-blue.mp4" type="video/mp4"><source src="landscape-blue.mp4" type="video/mp4">
+</video>
+<button id="open" hidden type="button">轻点开启有声贺卡</button><button id="replay" hidden type="button" aria-label="从礼盒重新播放" title="重新播放"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1-.1 6M4 4v5h5"/></svg></button>
+<noscript><style>video{opacity:1}</style></noscript>
+</main>
+<script>
+const scene=document.querySelector('main');
+const film=document.querySelector('video');
+const openCard=document.querySelector('#open');
+const replay=document.querySelector('#replay');
+const musicLength=19.8;
+film.loop=false;
+async function playCard(){
+ try{await film.play()}catch(error){
+  if(film.paused)openCard.hidden=false;
+ }
+}
+film.addEventListener('playing',()=>{
+ scene.classList.add('started');
+ openCard.hidden=true;
+ replay.hidden=false;
+});
+const orientation=matchMedia('(max-aspect-ratio:21/20)');
+function switchLayout(){
+ const position=film.currentTime;
+ const wasPlaying=!film.paused;
+ scene.classList.remove('started');
+ film.addEventListener('loadedmetadata',()=>{
+  film.currentTime=position;
+  if(wasPlaying)playCard();
+ },{once:true});
+ film.load();
+}
+orientation.addEventListener('change',switchLayout);
+film.addEventListener('ended',()=>{
+ film.currentTime=musicLength;
+ playCard();
+});
+scene.addEventListener('click',event=>{
+ if(replay.contains(event.target)){
+  scene.classList.add('replaying');
+  film.currentTime=0;
+ }
+ if(film.paused)playCard();
+});
+playCard();
+</script></body></html>
